@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>亲子故事会 · Kids Story Time</title>
+    <style>
+        /* 页面整体：蜂蜜色的暖光背景 + 居中布局（用 text-align 和 inline-block，不用 margin/padding/border） */
+        body {
+            font-family: "Microsoft YaHei", "Comic Sans MS", Arial, sans-serif;
+            background: linear-gradient(135deg, #fff8ec, #fbe5c4);
+            color: #5a4327;
+            text-align: center;
+            font-size: 100%;
+        }
+
+        /* 主内容“卡片”区域：只有 background-color 改为蜂蜜金，其余与老师给出的样式完全一致 */
+        .page {
+            display: inline-block;
+            background-color: #FCE9C9;
+            box-shadow: 0 0 30px rgba(150, 106, 40, 0.28);
+            text-align: left;
+            max-width: 720px;
+        }
+
+        /* 并集选择器：统一标题的颜色与字间距，让标题更像绘本上的大字 */
+        h1, h2, h3, h4, h5, h6 {
+            color: #b4631c;
+            letter-spacing: 2px;
+        }
+
+        /* 类选择器：居中与右对齐 */
+        .center {
+            text-align: center;
+        }
+
+        .right {
+            text-align: right;
+        }
+
+        /* 只作用在 p 标签、id 为 intro（h2 虽然也有 id="intro"，但这里不会被它影响） */
+        p#intro {
+            font-size: 140%;
+            font-weight: bold;
+            color: #d0542e;
+        }
+
+        /* 活动介绍的普通段落：宽行高 + 首行缩进，读起来像慢慢念故事 */
+        p {
+            line-height: 2.0;
+            letter-spacing: 0.5px;
+            text-indent: 2em;
+        }
+
+        /* 表格区域的小标题 */
+        .section-title {
+            text-align: center;
+        }
+
+        /* 表格基础样式：用背景色和行高区分层次，不用 border/padding/margin */
+        table {
+            width: 100%;
+            background-color: #fff4e0;
+            font-size: 90%;
+        }
+
+        th {
+            background-color: #f7d79f;
+            font-weight: bold;
+            text-align: left;
+            line-height: 2.2;
+            letter-spacing: 1px;
+        }
+
+        td {
+            line-height: 2.0;
+        }
+
+        /* 斑马纹行：像绘本里一格一格的彩色边栏，让孩子更容易找到自己那一行 */
+        table tr:nth-child(even) {
+            background-color: #fdeed6;
+        }
+
+        /* 鼠标移入整行时亮一亮，像小手电照到名字上 */
+        table tr:hover {
+            background-color: #f8e0b6;
+        }
+
+        /* 后代选择器：div 里的 table 里的 a，只强调报名名单里的昵称，不影响其他链接 */
+        div table a {
+            font-weight: bold;
+            font-size: 110%;
+            color: #b1571b;
+        }
+
+        /* 链接伪类：link / visited / hover / active 四个状态齐全 */
+        a:link {
+            color: #c2701d;
+            text-decoration: none;
+        }
+
+        a:visited {
+            color: #8a7b3f;
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: #e07a3c;
+            text-decoration: underline;
+        }
+
+        a:active {
+            color: #3d5aa8;
+            text-decoration: underline;
+        }
+
+        /* 带类名的链接：红色重要链接、蓝色次要链接 */
+        a.red:link {
+            color: #dd5138;
+        }
+
+        a.red:visited {
+            color: #a94431;
+        }
+
+        a.red:hover {
+            color: #f0704f;
+        }
+
+        a.red:active {
+            color: #33489e;
+        }
+
+        a.blue:link {
+            color: #3f7f92;
+        }
+
+        a.blue:visited {
+            color: #5c6f4a;
+        }
+
+        a.blue:hover {
+            color: #59a5bb;
+        }
+
+        a.blue:active {
+            color: #a83aa0;
+        }
+
+        /* 伪元素：段落首字放大并变色，像童话书的大写首字母 */
+        p::first-letter {
+            font-size: 180%;
+            color: #d0542e;
+        }
+
+        /* 伪元素：每个 div 的第一行稍微加粗加深，层次更分明 */
+        div::first-line {
+            color: #b34d13;
+            font-weight: bold;
+        }
+
+        /* 底部公告文字略小、行距松一点，读起来不紧 */
+        .notice {
+            font-size: 90%;
+            line-height: 1.8;
+            letter-spacing: 0.5px;
+        }
+
+        /* 小分隔线：用背景渐变模拟，不写 border */
+        .divider {
+            height: 1px;
+            background: linear-gradient(to right, rgba(180, 99, 28, 0), rgba(180, 99, 28, 0.55), rgba(180, 99, 28, 0));
+        }
+    </style>
+</head>
+<body>
+
+<div class="page">
+
+    <!-- ① 顶部标题区 -->
+    <div>
+        <h1 class="center">亲子故事会 · Kids Story Time</h1>
+    </div>
+
+    <div class="divider"></div><br>
+
+    <!-- ② 活动介绍区 -->
+    <div>
+        <h2 id="intro" class="center">本期故事：《月亮船上打呼噜的小熊》</h2>
+
+        <p>
+            周六上午十点，小屋里会铺上软软的地毯，点亮一盏暖暖的小黄灯，等小朋友牵着爸爸妈妈的手，一步一步走进来。
+        </p>
+
+        <p>
+            故事姐姐会翻开一本大大的绘本，带大家一起坐上月亮船，陪小熊慢慢找回家的路；讲到有趣的地方，你可以笑出声，也可以悄悄趴在妈妈怀里听。
+        </p>
+
+        <p>
+            故事讲完还有小小的手工时间：用蜡笔画下自己心里的月亮，或者把想说的一句悄悄话贴到“星星墙”上；桌上备着小饼干和温温的花草茶，整个过程不急不忙，像喝一口甜甜的蜂蜜水。
+        </p>
+
+        <!-- 这个 p 用了 id="intro"，会被 p#intro 放大加粗 -->
+        <p id="intro">
+            温馨提醒：每位小朋友请带来一本自己最喜欢的绘本，现场会轮流分享；家长请全程陪伴，活动结束后记得牵好小手再回家哦。
+        </p>
+    </div>
+
+    <br><div class="divider"></div><br>
+
+    <!-- ③ 活动报名信息表格区 -->
+    <div>
+        <h3 class="section-title">本期小小听众报名表</h3>
+
+        <table>
+            <tr>
+                <th>编号</th>
+                <th>小朋友昵称</th>
+                <th>年龄</th>
+                <th>陪伴家长</th>
+                <th>报名状态</th>
+            </tr>
+            <tr>
+                <td>01</td>
+                <td><a href="https://example.com/kid/duoduo">多多</a></td>
+                <td>4 岁</td>
+                <td>多多妈妈</td>
+                <td>已确认座位</td>
+            </tr>
+            <tr>
+                <td>02</td>
+                <td><a href="https://example.com/kid/qiqiu">球球</a></td>
+                <td>5 岁</td>
+                <td>球球爸爸</td>
+                <td>已确认座位</td>
+            </tr>
+            <tr>
+                <td>03</td>
+                <td><a href="https://example.com/kid/tangtang">糖糖</a></td>
+                <td>3 岁</td>
+                <td>糖糖奶奶</td>
+                <td>待确认</td>
+            </tr>
+            <tr>
+                <td>04</td>
+                <td><a href="https://example.com/kid/xiaoman">小满</a></td>
+                <td>6 岁</td>
+                <td>小满妈妈</td>
+                <td>已确认座位</td>
+            </tr>
+            <tr>
+                <td>05</td>
+                <td><a href="https://example.com/kid/doudou">豆豆</a></td>
+                <td>4 岁</td>
+                <td>豆豆爸爸</td>
+                <td>候补名单</td>
+            </tr>
+        </table>
+    </div>
+
+    <br><div class="divider"></div><br>
+
+    <!-- ④ 页面链接区：链接不在 table 里，所以不会被 div table a 放大 -->
+    <div class="center">
+        <div>
+            <a class="red" href="https://hongchenwusdnu.github.io/bookstore/job4.html">看看往期故事会的小照片</a><br>
+            <a class="blue" href="https://tdxworld223.github.io/Repository02/tian-0425-work2.html">在线咨询活动详情</a>
+        </div>
+    </div>
+
+    <br><div class="divider"></div><br>
+
+    <!-- ⑤ 底部公告区：第一行被 div::first-line 强调 -->
+    <div class="notice">
+        故事小屋地址：甜豆街 12 号，进门左手边那扇挂着月亮风铃的小门就是啦。<br>
+        活动时间：每周六上午 10:00 - 11:30，故事结束后还有 20 分钟自由涂鸦时间。<br>
+        温馨提醒：屋里铺了软软的地毯，小朋友穿袜子进来就好；请家长看好自家的小孩子，别让小饼干渣掉进故事书里哦。
+    </div>
+
+    <br>
+
+</div>
+
+</body>
+</html>
